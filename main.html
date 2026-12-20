@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rostic's — Меню</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- SheetJS для чтения menu.xlsx / menu.csv на клиенте -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <img src="images/logo.png" alt="Логотип">
+      </a>
+
+      <nav class="nav" id="desktopNav">
+        <a href="#about">О нас</a>
+        <a href="#menu">Меню</a>
+        <a href="#promo">Акции</a>
+        <a href="#map">Схема</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-open-btn" id="openCartBtn" type="button">
+          Корзина <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню (бургер) -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#about">О нас</a>
+      <a href="#menu">Меню</a>
+      <a href="#promo">Акции</a>
+      <a href="#map">Схема</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+  </header>
+
+  <!-- Главный баннер (слайдер) -->
+  <section id="about" class="hero">
+    <div class="container hero-box">
+      <button class="slider-btn prev" id="prevSlide" type="button">❮</button>
+      <div class="hero-content">
+        <img id="heroImage" src="images/hero1.jpg" alt="Ресторан">
+        <div class="hero-text">
+          <h1 id="heroTitle">Если отдыхать, то в Rostic's!</h1>
+          <a href="#menu" class="btn-yellow">В меню!</a>
+        </div>
+      </div>
+      <button class="slider-btn next" id="nextSlide" type="button">❯</button>
+    </div>
+  </section>
+
+  <!-- Меню -->
+  <section id="menu" class="menu-section">
+    <div class="container">
+      <h2 class="section-title">Меню</h2>
+
+      <!-- Категории формируются автоматически из таблицы -->
+      <div class="categories" id="categoryButtons"></div>
+
+      <!-- Карточки формируются автоматически из menu.xlsx -->
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Промо-блок -->
+  <section id="promo" class="promo-section">
+    <div class="container">
+      <div class="promo-card">
+        <img src="images/promo.png" alt="Акция">
+        <div class="promo-info">
+          <h3>Только в приложении</h3>
+          <p>Скидки и комбо на первый заказ</p>
+          <div class="promo-actions">
+            <span class="price-badge">871 ₽</span>
+            <a href="#menu" class="btn-white">Подробнее</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Схема прохода -->
+  <section id="map" class="map-section">
+    <div class="container">
+      <h2 class="section-title">Схема прохода к ресторану</h2>
+      <div class="map-box">
+        <img src="images/map.jpg" alt="Схема прохода, 11 вход">
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer id="contacts" class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <img src="images/logo2.png" alt="Rostic's">
+      </div>
+      <div class="footer-info">
+        <p>📍 г. Астрахань, ул. Минусинская, д. 8, ТРК «Три Кота», 11 вход</p>
+        <p>📞 8-992-675-06-27</p>
+        <p>🕘 09:00–22:00 без перерывов и выходных</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 — Практическая работа</p>
+  </footer>
+
+  <!-- Модальное окно блюда -->
+  <div class="modal" id="itemModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" type="button">×</button>
+      <img id="modalImg" src="" alt="">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal-footer">
+        <span class="price-badge" id="modalPrice"></span>
+        <button class="btn-add" id="modalAddBtn" type="button">В корзину</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Окно корзины -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content cart-content">
+      <button class="modal-close" id="closeCartModal" type="button">×</button>
+      <h3>Корзина</h3>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary">
+        <span>Итого:</span>
+        <strong id="cartTotal">0 ₽</strong>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-clear" id="clearCartBtn" type="button">Очистить</button>
+        <button class="btn-checkout" id="checkoutBtn" type="button">Оформить заказ</button>
+      </div>
+      <p class="cart-message" id="cartMessage"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
