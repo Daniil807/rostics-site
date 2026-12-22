@@ -4,6 +4,11 @@
   padding: 0;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -679,6 +684,26 @@ body {
 }
 
 @media (max-width: 480px) {
+  .header-inner {
+    height: 60px;
+    gap: 8px;
+  }
+
+  .logo img {
+    height: 40px;
+    max-width: 150px;
+  }
+
+  .cart-open-btn {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .burger-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
   .menu-grid {
     grid-template-columns: 1fr;
   }
